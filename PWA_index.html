@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<!-- PWA Metadata -->
+<meta name="theme-color" content="#1e6fdc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bazar-PIQ">
+<meta name="application-name" content="Bazar-PIQ">
+
+<!-- Íconos Apple (iPhone/iPad) -->
+<link rel="apple-touch-icon" sizes="96x96"  href="icon-96.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+
+<!-- Manifest PWA -->
+<link rel="manifest" href="manifest.json">
+
+<title>Bazar-PIQ</title>
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:#0d1b2a;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    color:#fff;
+    text-align:center;
+  }
+  .logo{
+    width:140px;
+    height:140px;
+    border-radius:28px;
+    box-shadow:0 8px 32px rgba(0,198,255,.35);
+    margin-bottom:20px;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 8px 32px rgba(0,198,255,.35);}
+    50%{box-shadow:0 8px 48px rgba(0,198,255,.65);}
+  }
+  .title{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:6px;
+  }
+  .title span{color:#00c6ff;}
+  .subtitle{font-size:12px;color:#9aa5b4;letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;}
+  .spinner{
+    width:32px;height:32px;
+    border:3px solid rgba(255,255,255,.15);
+    border-top-color:#00c6ff;
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    margin:0 auto 12px;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .loading-txt{font-size:12px;color:#9aa5b4;}
+</style>
+</head>
+<body>
+
+<img class="logo" src="icon-192.png" alt="Bazar-PIQ">
+<div class="title">Bazar<span>-PIQ</span></div>
+<div class="subtitle">Aplicación de Mercado Local</div>
+<div class="spinner"></div>
+<div class="loading-txt">Abriendo la app...</div>
+
+<script>
+// Service Worker para PWA
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js');
+}
+
+// Redirigir a la app real
+var APP_URL = 'https://script.google.com/macros/s/AKfycbyKF3Mx9QY_LKzAjnJnBJMxacqGQoHeJ3MwLgzXjcIYggFFBCqe-E4kIHbqE6NxnYCTxQ/exec';
+
+// Si está en modo standalone (instalada), redirigir al instante
+// Si está en navegador, dar 800ms para que vea la pantalla
+var delay = (window.matchMedia('(display-mode:standalone)').matches || navigator.standalone) ? 100 : 800;
+setTimeout(function(){ window.location.replace(APP_URL); }, delay);
+</script>
+</body>
+</html>
